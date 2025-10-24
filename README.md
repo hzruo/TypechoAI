@@ -41,7 +41,21 @@
 
 ## 📍 如何显示 AI 总结
 
-AI 总结需要在主题模板中手动调用。在主题的 `post.php` 文件中添加以下代码：
+AI 总结需要在主题模板中手动调用。请按照以下步骤操作：
+
+### 步骤 1：找到主题的 post.php 文件
+
+主题文件位置：`/usr/themes/你的主题名称/post.php`
+
+例如：
+- 默认主题：`/usr/themes/default/post.php`
+- 自定义主题：`/usr/themes/mytheme/post.php`
+
+### 步骤 2：编辑 post.php 文件
+
+在 `post.php` 文件中找到文章内容输出的位置，通常是 `<?php $this->content(); ?>`
+
+在这行代码**之前**添加以下代码：
 
 ```php
 <?php if (class_exists('TypechoPlugin\TypechoAI\Plugin')): ?>
@@ -49,30 +63,73 @@ AI 总结需要在主题模板中手动调用。在主题的 `post.php` 文件�
 <?php endif; ?>
 ```
 
-**推荐位置：**
-- 在文章标题下方、内容上方（推荐）
-- 或者在文章内容下方
+### 步骤 3：完整示例
 
-**完整示例：**
+假设你的 `post.php` 原本是这样的：
+
 ```php
 <article class="post">
-    <h1><?php $this->title(); ?></h1>
-    
-    <!-- AI 总结显示在这里（文章开头） -->
-    <?php if (class_exists('TypechoPlugin\TypechoAI\Plugin')): ?>
-        <?php echo TypechoPlugin\TypechoAI\Plugin::renderSummary(); ?>
-    <?php endif; ?>
-    
-    <!-- 文章内容 -->
+    <h1 class="post-title"><?php $this->title(); ?></h1>
+    <div class="post-meta">
+        <?php $this->date('Y-m-d'); ?>
+    </div>
     <div class="post-content">
         <?php $this->content(); ?>
     </div>
 </article>
 ```
 
-**注意：** 
-- 如果不添加此代码，AI 总结功能不会显示
-- 确保在插件配置中启用了"文章总结功能"
+修改后应该是这样：
+
+```php
+<article class="post">
+    <h1 class="post-title"><?php $this->title(); ?></h1>
+    <div class="post-meta">
+        <?php $this->date('Y-m-d'); ?>
+    </div>
+    
+    <!-- ========== 在这里添加 AI 总结 ========== -->
+    <?php if (class_exists('TypechoPlugin\TypechoAI\Plugin')): ?>
+        <?php echo TypechoPlugin\TypechoAI\Plugin::renderSummary(); ?>
+    <?php endif; ?>
+    <!-- ======================================== -->
+    
+    <div class="post-content">
+        <?php $this->content(); ?>
+    </div>
+</article>
+```
+
+### 其他位置选项
+
+你也可以将 AI 总结放在其他位置：
+
+**1. 文章内容下方**
+```php
+<div class="post-content">
+    <?php $this->content(); ?>
+</div>
+
+<!-- AI 总结放在内容后面 -->
+<?php if (class_exists('TypechoPlugin\TypechoAI\Plugin')): ?>
+    <?php echo TypechoPlugin\TypechoAI\Plugin::renderSummary(); ?>
+<?php endif; ?>
+```
+
+**2. 侧边栏（如果有）**
+在 `sidebar.php` 中添加：
+```php
+<?php if (class_exists('TypechoPlugin\TypechoAI\Plugin')): ?>
+    <?php echo TypechoPlugin\TypechoAI\Plugin::renderSummary(); ?>
+<?php endif; ?>
+```
+
+### 注意事项
+
+- ✅ 确保在插件配置中启用了"文章总结功能"
+- ✅ 修改主题文件前建议先备份
+- ✅ 如果主题更新，需要重新添加这段代码
+- ✅ 不同主题的文件结构可能不同，请根据实际情况调整位置
 
 ## 🚀 安装步骤
 
@@ -294,41 +351,6 @@ TypechoPlugin\TypechoAI\Plugin::renderSummary($cid = null)
 - `$cid`：文章 ID，可选参数，不传则自动获取当前文章 ID
 - 返回：HTML 字符串，包含 AI 总结的完整代码
 
-## 📝 更新日志
-
-### v1.0.3 (2025-10-24)
-- 🎨 UI 样式重新设计，与 Typecho 原生风格一致
-- ✨ 添加配置页面测试按钮，无需保存即可测试
-- 🔧 改进 AI 总结显示方式，支持主题自定义位置
-- 🐛 修复前台权限问题，非登录用户可查看 AI 总结
-- 🐛 修复测试按钮 URL 错误
-- 📝 增强错误处理，提供详细的调试信息
-
-### v1.0.2 (2025-10-24)
-- ✨ 添加配置页面测试按钮
-- 🐛 修复 Action 路由 404 错误
-- 🔧 添加静态资源版本控制（使用文件修改时间）
-- 📝 增强 API 错误处理和日志记录
-
-### v1.0.1 (2025-10-24)
-- 🎨 优化 UI 样式，移除突兀的紫色渐变
-- 🐛 增强 API 调用错误处理
-- 🔧 支持自签名 SSL 证书
-
-### v1.0.0 (2025-10-24)
-- ✨ 初始版本发布
-- 📝 编辑器 AI 辅助功能
-- 🎯 文章页面 AI 总结
-- 🔧 灵活的配置选项
-- 🎨 精美的 UI 设计
-
-## 📄 开源协议
-
-MIT License
-
-## 👨‍💻 作者
-
-Zoo
 
 ## 🤝 贡献
 
