@@ -2,6 +2,8 @@
 
 一个强大的 Typecho AI 辅助插件，为你的博客编辑和阅读体验注入 AI 能力。
 
+>安装方法：下载插件解压到`usr/plugins` 目录，注意：Github Release包默认会带上版本号，重命名文件夹为 **TypechoAI** 
+
 ## ✨ 功能特性
 
 ### 📝 编辑器 AI 辅助
