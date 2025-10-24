@@ -1,0 +1,248 @@
+/**
+ * Typecho AI 编辑器样式
+ */
+
+/* AI 工具栏 */
+.typecho-ai-toolbar {
+    background: #f6f6f6;
+    border: 1px solid #d9d9d6;
+    border-radius: 2px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.ai-toolbar-title {
+    color: #666;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.ai-toolbar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ai-btn {
+    background: #fff;
+    border: 1px solid #d9d9d6;
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+}
+
+.ai-btn:hover {
+    background: #f6f6f6;
+    border-color: #bbb;
+}
+
+.ai-btn:active {
+    background: #e9e9e9;
+}
+
+.ai-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f6f6f6;
+}
+
+.ai-icon {
+    font-size: 16px;
+}
+
+.ai-loading {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* AI 对话框 */
+.typecho-ai-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-dialog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.ai-dialog-content {
+    position: relative;
+    background: white;
+    border: 1px solid #d9d9d6;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    max-width: 800px;
+    width: 90%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: dialogSlideIn 0.3s ease;
+}
+
+@keyframes dialogSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-dialog-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-dialog-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.ai-dialog-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    transition: all 0.2s;
+}
+
+.ai-dialog-close:hover {
+    background: #f6f6f6;
+    color: #444;
+}
+
+.ai-dialog-body {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ai-result-text {
+    width: 100%;
+    min-height: 200px;
+    max-height: 400px;
+    padding: 12px;
+    border: 1px solid #d9d9d6;
+    border-radius: 2px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    resize: vertical;
+    background: #fff;
+}
+
+.ai-result-text:focus {
+    outline: none;
+    border-color: #999;
+    background: white;
+}
+
+.ai-dialog-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ai-btn-primary,
+.ai-btn-secondary {
+    padding: 8px 16px;
+    border: 1px solid #d9d9d6;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ai-btn-primary {
+    background: #467b96;
+    color: white;
+    border-color: #467b96;
+}
+
+.ai-btn-primary:hover {
+    background: #3a6a81;
+    border-color: #3a6a81;
+}
+
+.ai-btn-secondary {
+    background: #fff;
+    color: #444;
+}
+
+.ai-btn-secondary:hover {
+    background: #f6f6f6;
+    border-color: #bbb;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .ai-toolbar-buttons {
+        flex-direction: column;
+    }
+    
+    .ai-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .ai-dialog-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+    
+    .ai-dialog-footer {
+        flex-direction: column;
+    }
+    
+    .ai-btn-primary,
+    .ai-btn-secondary {
+        width: 100%;
+    }
+}
+
