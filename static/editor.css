@@ -1,5 +1,6 @@
 /**
  * Typecho AI 编辑器样式
+ * @version 1.0.1
  */
 
 /* AI 工具栏 */
@@ -218,6 +219,255 @@
 .ai-btn-secondary:hover {
     background: #f6f6f6;
     border-color: #bbb;
+}
+
+/* 翻译弹窗 */
+.ai-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+}
+
+.ai-modal-content {
+    background: white;
+    border: 1px solid #d9d9d6;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 380px;
+    animation: modalSlideIn 0.25s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-modal-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fafafa;
+    border-radius: 4px 4px 0 0;
+}
+
+.ai-modal-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+.ai-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.ai-modal-close:hover {
+    background: #f6f6f6;
+    color: #444;
+}
+
+.ai-modal-body {
+    padding: 24px 20px;
+}
+
+.ai-select {
+    width: 100%;
+    /* padding: 10px 36px 10px 12px; */
+    border: 1px solid #d9d9d6;
+    border-radius: 3px;
+    font-size: 14px;
+    color: #333;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.ai-select:hover {
+    border-color: #999;
+}
+
+.ai-select:focus {
+    outline: none;
+    border-color: #467b96;
+    box-shadow: 0 0 0 2px rgba(70, 123, 150, 0.1);
+}
+
+.ai-modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.ai-modal-btn {
+    padding: 8px 20px;
+    border: 1px solid #d9d9d6;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: #444;
+}
+
+.ai-modal-btn:hover {
+    background: #f6f6f6;
+    border-color: #bbb;
+}
+
+.ai-modal-confirm {
+    background: #467b96;
+    color: white;
+    border-color: #467b96;
+    font-weight: 500;
+}
+
+.ai-modal-confirm:hover {
+    background: #3a6a81;
+    border-color: #3a6a81;
+    box-shadow: 0 2px 4px rgba(70, 123, 150, 0.2);
+}
+
+/* 确认弹窗 */
+.ai-confirm-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-confirm-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.ai-confirm-content {
+    position: relative;
+    background: white;
+    border: 1px solid #d9d9d6;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    animation: confirmSlideIn 0.25s ease-out;
+}
+
+@keyframes confirmSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.ai-confirm-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.ai-confirm-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.ai-confirm-body {
+    padding: 24px;
+}
+
+.ai-confirm-body p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.ai-confirm-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.ai-confirm-btn {
+    padding: 8px 20px;
+    border: 1px solid #d9d9d6;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: #444;
+}
+
+.ai-confirm-btn:hover {
+    background: #f6f6f6;
+    border-color: #bbb;
+}
+
+.ai-confirm-ok {
+    background: #467b96;
+    color: white;
+    border-color: #467b96;
+    font-weight: 500;
+}
+
+.ai-confirm-ok:hover {
+    background: #3a6a81;
+    border-color: #3a6a81;
+    box-shadow: 0 2px 4px rgba(70, 123, 150, 0.2);
 }
 
 /* 响应式设计 */

@@ -6,17 +6,26 @@ use Typecho\Widget\Helper\Form;
 use Typecho\Widget\Helper\Form\Element\Text;
 use Typecho\Widget\Helper\Form\Element\Textarea;
 use Typecho\Widget\Helper\Form\Element\Radio;
-use Utils\Helper;
+use Typecho\Plugin\Exception as PluginException;
+use Helper;
 use Widget\Options;
 
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
 /**
- * Typecho AI 助手插件
+ * Typecho AI 助手插件 - 为你的博客注入AI能力
+ * 
+ * 功能特性：
+ * - 📋 智能生成文章摘要和标签，自动保存到对应字段
+ * - ✏️ 内容改写、续写、优化，提升写作效率
+ * - 🌐 支持9种语言互译，轻松创作多语言内容
+ * - 🎯 前台AI摘要展示，支持打字机效果和多种样式
+ * - 🔒 智能保护图片链接、URL和代码块，不丢失重要内容
+ * - 🎨 美化的用户界面，自定义弹窗和实时预览
  * 
  * @package TypechoAI
  * @author Zoo
- * @version 1.0.0
+ * @version 1.0.1
  * @link https://zoo.vn.kg
  */
 class Plugin implements PluginInterface
@@ -114,6 +123,33 @@ class Plugin implements PluginInterface
         );
         $form->addInput($enableSummary);
 
+        $summaryStyle = new Radio(
+            'summaryStyle',
+            [
+                'theme' => _t('🎨 主题适配'),
+                'default' => _t('🔷 默认样式'),
+                'minimal' => _t('✨ 简约样式'),
+                'card' => _t('📋 卡片样式'),
+                'compact' => _t('📦 紧凑样式')
+            ],
+            'theme',
+            _t('总结显示样式'),
+            _t('选择AI总结的显示样式。主题适配样式会自动读取您的主题CSS变量，完美融入主题设计。')
+        );
+        $form->addInput($summaryStyle);
+        
+        // 在样式选择后立即输出预览
+        self::configStylePreview();
+
+        $typewriterEffect = new Radio(
+            'typewriterEffect',
+            ['1' => _t('启用'), '0' => _t('禁用')],
+            '1',
+            _t('打字机效果'),
+            _t('是否启用AI总结的打字机显示效果，让内容逐字显示更生动')
+        );
+        $form->addInput($typewriterEffect);
+
         $summaryPrompt = new Textarea(
             'summaryPrompt',
             null,
@@ -201,10 +237,10 @@ class Plugin implements PluginInterface
                     btn.textContent = "测试 API 连接";
                     
                     if (data.success) {
-                        resultSpan.textContent = "✅ " + data.message;
+                        resultSpan.textContent = "✅ " + (data.message || "API 连接测试成功！");
                         resultSpan.style.color = "#46a546";
                     } else {
-                        resultSpan.textContent = "❌ " + data.message;
+                        resultSpan.textContent = "❌ " + (data.message || "测试失败");
                         resultSpan.style.color = "#c43c35";
                     }
                 })
@@ -218,6 +254,65 @@ class Plugin implements PluginInterface
         })();
         </script>';
     }
+    
+    /**
+     * 输出样式预览
+     */
+    public static function configStylePreview()
+    {
+        $options = Options::alloc();
+        $pluginUrl = $options->pluginUrl . '/TypechoAI';
+        
+        echo '<div style="margin: 20px 0; padding: 15px; background: #f9f9f9; border-radius: 4px;">
+            <h4 style="margin: 0 0 10px 0;">样式预览</h4>
+            <div id="style-preview-container">
+                <div class="typecho-ai-summary ai-summary-theme" style="max-width: 100%; margin: 0;">
+                    <div class="summary-header">
+                        <h3>📝 AI 摘要</h3>
+                    </div>
+                    <div class="summary-content">
+                        <div class="summary-text">
+                            这是一篇关于人工智能技术发展的文章。文章详细介绍了AI在各个领域的应用，包括自然语言处理、计算机视觉和机器学习等方面的最新进展，展望了AI技术的未来发展趋势。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <link rel="stylesheet" href="' . $pluginUrl . '/static/summary.css">
+        
+        <script>
+        (function() {
+            // 监听样式选择变化
+            const styleRadios = document.querySelectorAll("input[name=\'summaryStyle\']");
+            const previewContainer = document.getElementById("style-preview-container");
+            
+            function updatePreview() {
+                const selectedStyle = document.querySelector("input[name=\'summaryStyle\']:checked").value;
+                const styleClass = selectedStyle === "default" ? "typecho-ai-summary" : "typecho-ai-summary ai-summary-" + selectedStyle;
+                
+                previewContainer.innerHTML = `
+                    <div class="${styleClass}" style="max-width: 100%; margin: 0;">
+                        <div class="summary-header">
+                            <h3>📝 AI 摘要</h3>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-text">
+                                这是一篇关于人工智能技术发展的文章。文章详细介绍了AI在各个领域的应用，包括自然语言处理、计算机视觉和机器学习等方面的最新进展，展望了AI技术的未来发展趋势。
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // 绑定事件
+            styleRadios.forEach(radio => {
+                radio.addEventListener("change", updatePreview);
+            });
+        })();
+        </script>';
+    }
+
 
     /**
      * 个人用户的配置面板
@@ -250,10 +345,10 @@ class Plugin implements PluginInterface
         echo '<link rel="stylesheet" href="' . $pluginUrl . '/static/editor.css?v=' . $cssVersion . '">' . "\n";
         echo '<script src="' . $pluginUrl . '/static/editor.js?v=' . $jsVersion . '"></script>' . "\n";
         echo '<script>
-            window.TypechoAI = {
-                actionUrl: "' . Helper::security()->getIndex('/action/typecho-ai') . '",
-                nonce: "' . Helper::security()->getToken(Helper::security()->getIndex('/action/typecho-ai')) . '"
-            };
+            // 合并配置，不覆盖已有的函数
+            window.TypechoAI = window.TypechoAI || {};
+            window.TypechoAI.actionUrl = "' . Helper::security()->getIndex('/action/typecho-ai') . '";
+            window.TypechoAI.nonce = "' . Helper::security()->getToken(Helper::security()->getIndex('/action/typecho-ai')) . '";
         </script>' . "\n";
     }
 
@@ -294,14 +389,23 @@ class Plugin implements PluginInterface
         // 获取 action URL（不带安全token参数）
         $baseActionUrl = $options->index . '/action/typecho-ai';
         
+        // 获取样式配置
+        $summaryStyle = $plugin->summaryStyle ?? 'theme';
+        $styleClass = 'typecho-ai-summary';
+        if ($summaryStyle !== 'default') {
+            $styleClass .= ' ai-summary-' . $summaryStyle;
+        }
+        
         $summaryHtml = '<link rel="stylesheet" href="' . $pluginUrl . '/static/summary.css?v=' . $summaryCssVersion . '">' . "\n";
-        $summaryHtml .= '<div id="typecho-ai-summary" class="typecho-ai-summary" data-cid="' . $cid . '">
+        
+        // 所有样式已合并到 summary.css 中，无需额外加载
+        
+        $summaryHtml .= '<div id="typecho-ai-summary" class="' . $styleClass . '" data-cid="' . $cid . '">
             <div class="summary-header">
-                <h3>📝 AI 文章总结</h3>
-                <button class="summary-toggle" onclick="TypechoAI.toggleSummary()">展开</button>
+                <h3>📝 AI 摘要</h3>
             </div>
-            <div class="summary-content" style="display:none;">
-                <div class="summary-loading">正在生成总结...</div>
+            <div class="summary-content">
+                <div class="summary-loading">正在加载摘要...</div>
             </div>
         </div>' . "\n";
         
@@ -309,7 +413,8 @@ class Plugin implements PluginInterface
         $summaryHtml .= '<script>
             window.TypechoAI = window.TypechoAI || {};
             TypechoAI.actionUrl = "' . $baseActionUrl . '";
-            TypechoAI.cid = ' . $cid . ';
+            TypechoAI.cid = ' . intval($cid) . ';
+            TypechoAI.typewriterEffect = ' . ($plugin->typewriterEffect ?? '1') . ';
         </script>' . "\n";
         
         return $summaryHtml;

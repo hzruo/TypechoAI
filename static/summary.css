@@ -1,57 +1,89 @@
 /**
- * Typecho AI 文章总结样式
+ * Typecho AI 文章总结样式 - 完整版本
+ * 使用CSS自定义属性，便于主题覆盖
+ * 包含所有样式变体和主题适配
  */
 
+:root {
+    /* 默认浅色主题 */
+    --ai-summary-bg: var(--card-bg, var(--background-secondary, #f8f9fa));
+    --ai-summary-border: var(--theme-color, var(--accent-color, #467b96));
+    --ai-summary-text: var(--font-color, var(--text-primary, #333));
+    --ai-summary-text-secondary: var(--text-secondary, #666);
+    --ai-summary-button-bg: var(--theme-color, var(--accent-color, #467b96));
+    --ai-summary-button-text: var(--button-text, #fff);
+    --ai-summary-content-bg: var(--card-bg, var(--background-primary, #fff));
+    --ai-summary-border-light: var(--hr-border, var(--border-color, #e5e7eb));
+    --ai-summary-error-bg: var(--error-bg, #fff5f5);
+    --ai-summary-error-border: var(--error-border, #feb2b2);
+    --ai-summary-error-text: var(--error-text, #c53030);
+}
+
+/* 自动检测深色主题 */
+[data-theme="dark"], .dark-theme, body.dark {
+    --ai-summary-bg: var(--card-bg, #1d1d1d);
+    --ai-summary-border: var(--theme-color, #4a9eff);
+    --ai-summary-text: var(--font-color, #e5e5e5);
+    --ai-summary-text-secondary: var(--text-secondary, #b3b3b3);
+    --ai-summary-button-bg: var(--theme-color, #4a9eff);
+    --ai-summary-button-text: var(--button-text, #000);
+    --ai-summary-content-bg: var(--card-bg, #1a1a1a);
+    --ai-summary-border-light: var(--hr-border, #30363d);
+    --ai-summary-error-bg: var(--error-bg, #2d1b1b);
+    --ai-summary-error-border: var(--error-border, #8b5a5a);
+    --ai-summary-error-text: var(--error-text, #ff6b6b);
+}
+
+/* 主容器 - 使用更通用的类名 */
 .typecho-ai-summary {
-    background: #f8f9fa;
-    border-left: 4px solid #467b96;
-    border-radius: 4px;
-    padding: 16px 20px;
-    margin: 20px 0;
-    transition: all 0.2s ease;
+    background: var(--ai-summary-bg);
+    border-left: 4px solid var(--ai-summary-border);
+    border-radius: 0.25rem;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    transition: background-color 0.2s ease;
+    
+    /* 更好地继承主题样式 */
+    font-family: inherit;
+    color: inherit;
+    line-height: inherit;
 }
 
-.typecho-ai-summary:hover {
-    background: #f0f2f5;
-}
-
+/* 标题区域 */
 .summary-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
 }
 
 .summary-header h3 {
     margin: 0;
-    font-size: 15px;
-    color: #333;
+    font-size: inherit;
+    color: var(--ai-summary-text);
     font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.375rem;
 }
 
+/* 切换按钮 */
 .summary-toggle {
-    background: #467b96;
-    color: white;
+    background: var(--ai-summary-button-bg);
+    color: var(--ai-summary-button-text);
     border: none;
-    border-radius: 3px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: normal;
+    border-radius: 0.1875rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.75rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .summary-toggle:hover {
-    background: #3a6a81;
+    opacity: 0.8;
 }
 
-.summary-toggle:active {
-    transform: scale(0.98);
-}
-
+/* 内容区域 */
 .summary-content {
     animation: fadeIn 0.3s ease;
 }
@@ -59,7 +91,7 @@
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-0.625rem);
     }
     to {
         opacity: 1;
@@ -67,57 +99,81 @@
     }
 }
 
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-0.625rem);
+    }
+}
+
+/* 总结文本 */
 .summary-text {
-    background: white;
-    border-radius: 3px;
-    padding: 14px;
-    line-height: 1.8;
-    color: #555;
-    font-size: 14px;
-    border: 1px solid #e5e7eb;
+    background: var(--ai-summary-content-bg);
+    border-radius: 0.1875rem;
+    padding: 0.875rem;
+    line-height: 1.6;
+    color: var(--ai-summary-text-secondary);
+    border: 1px solid var(--ai-summary-border-light);
 }
 
+/* 加载状态 */
 .summary-loading {
-    background: white;
-    border-radius: 3px;
-    padding: 16px;
-    text-align: center;
-    color: #666;
-    font-size: 13px;
-    border: 1px solid #e5e7eb;
+    background: var(--ai-summary-content-bg);
+    border-radius: 0.1875rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--ai-summary-text-secondary);
+    font-size: 0.8125rem;
+    border: 1px solid var(--ai-summary-border-light);
 }
 
-.summary-loading::before {
-    content: "⏳";
-    display: inline-block;
-    margin-right: 6px;
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--ai-summary-border-light);
+    border-top: 2px solid var(--ai-summary-border);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
 }
 
+.loading-text {
+    color: var(--ai-summary-text-secondary);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 错误状态 */
 .summary-error {
-    background: #fff5f5;
-    border: 1px solid #feb2b2;
-    border-radius: 3px;
-    padding: 14px;
-    color: #c53030;
-    font-size: 13px;
+    background: var(--ai-summary-error-bg);
+    border: 1px solid var(--ai-summary-error-border);
+    border-radius: 0.1875rem;
+    padding: 0.875rem;
+    color: var(--ai-summary-error-text);
+    font-size: 0.8125rem;
     text-align: center;
 }
 
 /* 响应式设计 */
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .typecho-ai-summary {
-        padding: 15px;
-        margin: 20px 0;
+        padding: 0.9375rem;
+        margin: 1.25rem 0;
     }
 
     .summary-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
-    }
-
-    .summary-header h3 {
-        font-size: 16px;
+        gap: 0.625rem;
     }
 
     .summary-toggle {
@@ -126,8 +182,7 @@
     }
 
     .summary-text {
-        font-size: 14px;
-        padding: 12px;
+        padding: 0.75rem;
     }
 }
 
@@ -143,7 +198,102 @@
 
     .typecho-ai-summary {
         box-shadow: none;
-        border: 1px solid #ddd;
+        border: 1px solid var(--ai-summary-border-light);
     }
 }
+
+/* ========== 主题适配样式 ========== */
+
+/* 默认主题适配 */
+.typecho-ai-summary {
+    /* 继承主题的字体 */
+    font-family: inherit;
+    
+    /* 适应主题的圆角风格 */
+    border-radius: var(--border-radius, 0.25rem);
+    
+    /* 适应主题的阴影 */
+    box-shadow: var(--box-shadow, none);
+}
+
+/* 深色主题适配 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ai-summary-bg: var(--background-secondary, #1a1a1a);
+        --ai-summary-border: var(--accent-color, #4a9eff);
+        --ai-summary-text: var(--text-primary, #e5e5e5);
+        --ai-summary-text-secondary: var(--text-secondary, #b3b3b3);
+        --ai-summary-button-bg: var(--accent-color, #4a9eff);
+        --ai-summary-button-text: var(--button-text, #000);
+        --ai-summary-content-bg: var(--background-primary, #0d1117);
+        --ai-summary-border-light: var(--border-color, #30363d);
+        --ai-summary-error-bg: var(--error-bg, #2d1b1b);
+        --ai-summary-error-border: var(--error-border, #8b5a5a);
+        --ai-summary-error-text: var(--error-text, #ff6b6b);
+    }
+}
+
+/* ========== 样式变体 ========== */
+
+/* 简约风格 */
+.ai-summary-minimal {
+    border: none;
+    border-top: 2px solid var(--ai-summary-border);
+    background: transparent;
+    padding: 1rem 0;
+}
+
+.ai-summary-minimal .summary-text {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0;
+    font-style: italic;
+}
+
+/* 卡片风格 */
+.ai-summary-card {
+    border: 1px solid var(--ai-summary-border-light);
+    border-left: 4px solid var(--ai-summary-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 紧凑风格 */
+.ai-summary-compact {
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+}
+
+.ai-summary-compact .summary-header {
+    margin-bottom: 0.5rem;
+}
+
+.ai-summary-compact .summary-text {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* ========== 主题开发者自定义示例 ========== */
+/*
+主题开发者可以在自己的CSS中添加以下代码来自定义样式：
+
+:root {
+    --ai-summary-bg: #your-background-color;
+    --ai-summary-border: #your-accent-color;
+    --ai-summary-text: #your-text-color;
+    --ai-summary-button-bg: #your-button-color;
+}
+
+或者直接覆盖样式：
+
+.typecho-ai-summary {
+    background: #your-background;
+    border-left-color: #your-border-color;
+}
+
+.summary-toggle {
+    background: #your-button-color;
+    color: #your-button-text;
+}
+*/
 
